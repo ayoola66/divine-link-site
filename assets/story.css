@@ -1,0 +1,59 @@
+/* Divine Link: scroll-driven story section (additive layer, loaded after the main stylesheet) */
+.story { position: relative; height: 420vh; background: #07070f; }
+.story-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+
+/* Backdrop scenes: crossfade per step. Gradient shows if an image is missing. */
+.story-bg { position: absolute; inset: 0; }
+.story-scene { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; will-change: opacity, transform; }
+.story-scene.on { opacity: 1; }
+.story-scene img, .story-scene video { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.08)); }
+.story-scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(7,7,15,.2), rgba(7,7,15,.88) 75%); }
+.story-scene[data-i="0"] { background: radial-gradient(circle at 30% 40%, #3b2a5f 0%, #0f0f1a 70%); }
+.story-scene[data-i="1"] { background: radial-gradient(circle at 60% 40%, #6b3a12 0%, #0f0f1a 70%); }
+.story-scene[data-i="2"] { background: radial-gradient(circle at 50% 50%, #0f4a3a 0%, #0f0f1a 70%); }
+
+.story-inner { position: relative; z-index: 2; width: min(1240px, 92vw); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+.story-copy { position: relative; min-height: 260px; }
+.story-step { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
+.story-step.on { opacity: 1; transform: none; pointer-events: auto; }
+.story-kicker { font: 600 .8rem/1 'DM Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--primary-light, #F59E4C); margin-bottom: 18px; }
+.story-step h2 { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.05; color: #fff; margin-bottom: 18px; }
+.story-step p { font-size: clamp(1rem, 1.5vw, 1.2rem); color: #c8c9d6; max-width: 34ch; line-height: 1.6; }
+
+.story-device { position: relative; will-change: transform; transform: translateY(var(--ty, 40px)) scale(var(--sc, .92)) rotate(var(--rot, 0deg)); }
+.story-device .mac-window { box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+.story-shots { position: relative; aspect-ratio: 792 / 888; max-height: 70vh; margin-inline: auto; background: #141428; }
+.story-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s ease; }
+.story-shots img.on { opacity: 1; }
+
+.story-progress { position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 10px; }
+.story-progress i { width: 44px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
+.story-progress i b { display: block; height: 100%; width: var(--p, 0%); background: #F59E4C; }
+
+/* Headline words rise in on load */
+.hero h1 .highlight { background-size: 200% auto; animation: dl-sheen 6s linear infinite; }
+@keyframes dl-sheen { to { background-position: 200% center; } }
+
+/* Hero device drifts away as you scroll */
+.hero .hero-image { will-change: transform, opacity; transform: translateY(var(--hy, 0px)) scale(var(--hs, 1)); opacity: var(--ho, 1); }
+
+@media (max-width: 860px) {
+  .story { height: 360vh; }
+  .story-inner { grid-template-columns: 1fr; gap: 12px; }
+  .story-copy { min-height: 170px; text-align: center; order: -1; }
+  .story-step p { margin-inline: auto; }
+  .story-shots { max-height: 42vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story { height: auto; }
+  .story-stage { position: static; height: auto; padding: 72px 0; }
+  .story-scene, .story-step, .story-shots img { transition: none; }
+  .story-step { position: static; opacity: 1; transform: none; margin-bottom: 40px; }
+  .story-scene { display: none; }
+  .story-copy { min-height: 0; }
+  .story-shots img { position: static; opacity: 1; display: none; }
+  .story-shots img:first-child { display: block; }
+  .story-progress { display: none; }
+  .hero .hero-image { transform: none; opacity: 1; }
+}

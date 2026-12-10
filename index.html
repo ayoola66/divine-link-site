@@ -42,7 +42,7 @@
         "url": "https://divinelink.netlify.app/",
         "applicationCategory": "ReligiousApplication",
         "operatingSystem": "macOS",
-        "softwareVersion": "1.3.8",
+        "softwareVersion": "1.6.2",
         "downloadUrl": "https://divinelink.netlify.app/download",
         "screenshot": "https://divinelink.netlify.app/logo.png",
         "author": {
@@ -1566,6 +1566,7 @@
             .cta h2 { font-size: 2.2rem; }
         }
     </style>
+    <link rel="stylesheet" href="/assets/story.css">
 </head>
 <body>
     <header>
@@ -1665,6 +1666,51 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Story: scroll-driven Listen / Detect / Push -->
+    <section class="story" id="story" aria-label="How Divine Link works during a sermon">
+        <div class="story-stage">
+            <div class="story-bg" aria-hidden="true">
+                <div class="story-scene" data-i="0"><img src="/media/scene-listen.jpg" alt="" loading="lazy"></div>
+                <div class="story-scene" data-i="1"><img src="/media/scene-detect.jpg" alt="" loading="lazy"></div>
+                <div class="story-scene" data-i="2"><img src="/media/scene-push.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="story-inner">
+                <div class="story-copy">
+                    <div class="story-step">
+                        <div class="story-kicker">01 &middot; Listen</div>
+                        <h2>The pastor speaks. Divine Link listens.</h2>
+                        <p>Live speech recognition runs on your Mac, picking up every word of the sermon as it happens.</p>
+                    </div>
+                    <div class="story-step">
+                        <div class="story-kicker">02 &middot; Detect</div>
+                        <h2>"John three sixteen" becomes John 3:16.</h2>
+                        <p>Spoken numbers, ranges and mishearings are understood, then matched to your chosen translation.</p>
+                    </div>
+                    <div class="story-step">
+                        <div class="story-kicker">03 &middot; Push</div>
+                        <h2>One click. On the screen.</h2>
+                        <p>Send the verse straight to ProPresenter while you stay in the flow of the service.</p>
+                    </div>
+                </div>
+                <div class="story-device">
+                    <div class="mac-window">
+                        <div class="mac-window-bar">
+                            <span class="mac-dot mac-close"></span>
+                            <span class="mac-dot mac-min"></span>
+                            <span class="mac-dot mac-max"></span>
+                        </div>
+                        <div class="story-shots">
+                            <img src="/screenshots/01-hero-listening.png" alt="Divine Link listening to a sermon" class="on">
+                            <img src="/screenshots/02-hero-verse-detected.png" alt="Divine Link detecting John 3:16" loading="lazy">
+                            <img src="/screenshots/03-hero-verse-pushed.png" alt="Divine Link pushing the verse to ProPresenter" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="story-progress" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
         </div>
     </section>
 
@@ -2296,6 +2342,8 @@
           .catch(function () { /* keep the seed already in the markup */ });
       })();
     </script>
+
+    <script src="/assets/story.js" defer></script>
 
 </body>
 </html>
