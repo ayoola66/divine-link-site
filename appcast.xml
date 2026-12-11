@@ -9,6 +9,28 @@
         <!-- Latest Version -->
 
         <item>
+            <title>Version 1.8.0</title>
+            <sparkle:version>25</sparkle:version>
+            <sparkle:shortVersionString>1.8.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <pubDate>Fri, 11 Dec 2026 02:04:42 +0000</pubDate>
+            <description><![CDATA[
+                <ul>
+                    <li>Type a Bible reference to queue a verse or passage for review.</li>
+                    <li>Use the Previous and Next arrows to move through a live passage and continue into the next chapter.</li>
+                    <li>Choose DivineView or ProPresenter as your presentation output.</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://divinelink.netlify.app/releases/DivineLink-1.8.0.zip"
+                length="15446277"
+                type="application/octet-stream"
+                sparkle:edSignature="pOKe50wnywB12EB0ovME1n3hGVvjfF6Mm4c9TXox0tOhZQNL8CIP2waC5Q862/Gc+y1PB8pJoJ2FQCbnX2p9CA=="
+            />
+        </item>
+
+
+        <item>
             <title>Version 1.7.0</title>
             <sparkle:version>24</sparkle:version>
             <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
